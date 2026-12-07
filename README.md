@@ -22,4 +22,7 @@ Open `data_quality_ai_reliability_v2.ipynb` in Google Colab or Jupyter and run a
 - `results/review_summary.csv`: review heuristic counts.
 
 ## Limitations
-All records, scores and assumptions are synthetic. The reference is an illustrative ranking, not a validated humanitarian policy. The member table and certain features are assumed reliable. Imputation and conflict resolution are imperfect. Review flags are heuristic. Regional error comparisons do not establish real-world fairness. There is no deployed API or autonomous agent. Rerun, adapt and explain the project yourself before presenting it as your work; disclose AI assistance where required.
+All records, scores and assumptions are synthetic. The reference is an illustrative ranking, not a validated humanitarian policy. The member table and certain features are assumed reliable. Imputation and conflict resolution are imperfect. Review flags are heuristic. Regional error comparisons do not establish real-world fairness. There is no deployed API or autonomous agent. Rerun, adapt and explain the project yourself before presenting it as your work; 
+
+## Acknowledgements
+OpenAI's ChatGPT was used to assist with project design, code development, debugging, and documentation.
