@@ -1,6 +1,6 @@
 # Data Quality, AI-Assisted Imputation and Decision Reliability
 
-An AI-assisted learning project for Naser S. A. Abusulaiman. The notebook generates 100,000 fictional households and 499,891 individual records, validates a relational data pipeline, compares statistical and machine-learning imputation, and evaluates synthetic reference ranking recovery under four error scenarios and three random seeds.
+The notebook generates 100,000 fictional households and 499,891 individual records, validates a relational data pipeline, compares statistical and machine-learning imputation, and evaluates synthetic reference ranking recovery under four error scenarios and three random seeds.
 
 ## Run
 Open `data_quality_ai_reliability_v2.ipynb` in Google Colab or Jupyter and run all cells. For local use, install Python 3 and the packages in `requirements.txt`. No external dataset is needed. The input records are generated in memory and aggregate CSV outputs are written to `results/`.
