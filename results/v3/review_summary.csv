@@ -1,0 +1,2 @@
+total_households,selected_households,total_flagged,selected_flagged,excluded_flagged,false_positives,false_negatives,total_decision_errors,flagged_decision_errors,unflagged_decision_errors,review_recall_pct
+100000,10000,29582,4162,25420,193,193,386,386,0,100.0
