@@ -1,0 +1,2 @@
+total_observations,household_fields_with_shared_bias,observations_exposed_to_shared_bias,baseline_missing,additional_mnar_missing,advanced_missing
+400000,20028,35587,44082,5246,49328
