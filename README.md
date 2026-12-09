@@ -291,6 +291,20 @@ Run automated tests:
 python -m unittest discover -s tests -v
 ```
 
+### Running Previous Version (V3)
+
+Quick execution:
+
+```bash
+python main.py --version 3 --quick
+```
+
+Full execution:
+
+```bash
+python main.py --version 3
+```
+
 ## Development Roadmap
 
 - [x] V1 - Initial data quality experiment
