@@ -1,7 +1,7 @@
 
 # Trustworthy AI Decision Support under Imperfect Data
 
-**Version 3.0 | Data Engineering, Machine Learning and Responsible AI**
+**Version 4.0 | Data Engineering, Machine Learning and Responsible AI**
 
 An experimental decision-support system investigating how incomplete,
 duplicate and inconsistent data affect the reliability of AI-assisted
@@ -93,6 +93,123 @@ Mean reference recovery across three corruption seeds:
 
 ![Stress Testing](results/v3/stress_comparison.png)
 
+
+
+## Version 4: Multi-source Data Quality and Provenance
+
+Version 4 extends the original decision-support pipeline
+to investigate reliability under conflicting, outdated,
+incomplete and correlated multi-source observations.
+
+### New Capabilities
+
+- Three heterogeneous synthetic data sources.
+- 400,000 field-level provenance observations.
+- Multi-source conflict detection and severity analysis.
+- Temporal drift simulation.
+- Correlated source errors.
+- Missing Not At Random (MNAR) simulation.
+- Seven conflict resolution strategies.
+- Data-driven, field-specific source reliability weights.
+- Independent calibration and test households.
+- Decision-level impact evaluation.
+- 105 experimental evaluations.
+- 24 automated software tests.
+
+### Experimental Design
+
+The system generates 100,000 synthetic households
+and separates them into:
+
+- 5,000 calibration households.
+- 95,000 independent test households.
+- A fixed selection capacity of 9,500 test households.
+
+Source reliability is learned exclusively from the
+calibration sample.
+
+### Conflict Resolution Results
+
+Mean absolute error for multi-source cases under
+advanced corruption:
+
+| Method | Income MAE | Housing MAE |
+|---|---:|---:|
+| Latest | 92.71 | 55.31 |
+| Mean | 96.39 | 57.52 |
+| Median | 95.26 | 56.83 |
+| Source Weighted | 81.75 | 48.70 |
+| Source + Recency | 78.56 | 46.81 |
+| Learned Source | 80.03 | 47.79 |
+| Learned + Recency | 77.76 | 46.38 |
+
+### Decision Impact
+
+The learned recency-weighted strategy achieved
+the lowest income estimation error.
+
+However, the fixed source-and-recency strategy
+achieved the highest reference recovery of 92.39%
+in the main decision evaluation.
+
+![Decision Impact](results/v4/decision_impact.png)
+
+### Robustness Evaluation
+
+Seven strategies were evaluated across five
+corruption scenarios and three population seeds.
+
+| Scenario | Best Method | Mean Recovery |
+|---|---|---:|
+| Baseline | Source Weighted | 94.628% |
+| Moderate | Learned + Recency | 92.537% |
+| High Drift | Learned + Recency | 91.039% |
+| Shared Errors | Source + Recency | 90.284% |
+| Severe | Learned + Recency | 88.993% |
+
+![Robustness Evaluation](results/v4/robustness_comparison.png)
+
+### Key Research Findings
+
+1. Better data estimation does not necessarily
+   produce better downstream decisions.
+
+2. Agreement between sources does not guarantee
+   correctness when errors are correlated.
+
+3. Learned source weights do not consistently
+   outperform fixed weights in decision recovery.
+
+4. Across 15 paired experimental runs, learned
+   recency weights achieved seven wins,
+   three ties and five losses.
+
+5. Increasing corruption severity reduced
+   decision reliability across the tested methods.
+
+### Version 4 Limitations
+
+- All populations and observations are synthetic.
+- Calibration verification is assumed to be accurate.
+- Source reliability weights are not calibrated
+  probabilities of correctness.
+- Source correlations are simulated but not explicitly
+  modelled by the weighting algorithm.
+- Only three population seeds are evaluated.
+- Reliability weights are recalibrated for each scenario.
+- The results do not establish statistical superiority
+  or real-world humanitarian effectiveness.
+
+### Future Research
+
+The next version will investigate uncertainty
+quantification and decision stability through
+probabilistic modelling and Monte Carlo simulation.
+
+Subsequent work will explore intelligent verification
+under limited human review resources.
+
+
 ## Technology Stack
 
 - Python
@@ -179,7 +296,7 @@ python -m unittest discover -s tests -v
 - [x] V1 - Initial data quality experiment
 - [x] V2 - Machine learning and experimental evaluation
 - [x] V3 - Modular architecture and automated testing
-- [ ] V4 - Advanced data corruption and provenance
+- [x] V4 - Advanced data corruption and provenance
 - [ ] V5 - Uncertainty quantification
 - [ ] V6 - Intelligent verification under limited resources
 - [ ] V7 - Explainable AI
@@ -205,7 +322,7 @@ production humanitarian eligibility system.
 
 ## Author
 
-Naser Sadek
+Naser S A Abusualiman
 
 Research interests: Trustworthy AI, Data Engineering,
 Machine Learning and Intelligent Decision Support Systems.

@@ -1,0 +1,8 @@
+,Baseline,Advanced
+observations,400000,400000
+missing_values,44082,49328
+all_missing_fields,8291,9725
+single_source_fields,62566,63856
+moderate_conflicts,47760,49043
+high_conflicts,4422,5791
+fields_needing_review,123039,128415

@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 .venv-1/
 results/v3/review_queue.csv
+
+results/v4/field_conflicts.csv
+results/v4/household_conflicts.csv

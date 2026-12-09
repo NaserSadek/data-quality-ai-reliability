@@ -1,8 +1,8 @@
 
 """
-Main Execution Pipeline
 Trustworthy AI Decision Support System
-Version 3.0
+Unified Execution Pipeline
+Version 4.0
 """
 
 import os
@@ -17,11 +17,46 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+V3_STAGES = [
+
+    ("Data Generation", "src.data_generator"),
+
+    ("Database Integration", "src.database"),
+
+    ("Data Corruption", "src.corruption"),
+
+    ("Data Validation", "src.validation"),
+
+    ("Machine Learning", "src.imputation"),
+
+    ("Decision Ranking", "src.ranking"),
+
+    ("Decision Evaluation", "src.evaluation"),
+
+    ("Human Review", "src.review")
+]
+
+
+V4_STAGES = [
+
+    ("Multi-source Provenance", "src.provenance"),
+
+    ("Conflict Detection", "src.conflicts"),
+
+    ("Advanced Corruption", "src.advanced_corruption"),
+
+    ("Conflict Resolution", "src.resolution"),
+
+    ("Source Reliability Learning", "src.reliability"),
+
+    ("Decision Impact Evaluation", "src.decision_impact")
+]
+
+
 def run_stage(title, arguments):
-    """Execute a pipeline stage."""
 
     print("\n" + "=" * 65, flush=True)
-    print(title, flush=True)
+    print(title.upper(), flush=True)
     print("=" * 65, flush=True)
 
     start = time.perf_counter()
@@ -30,9 +65,13 @@ def run_stage(title, arguments):
     environment["MPLBACKEND"] = "Agg"
 
     subprocess.run(
+
         [sys.executable, *arguments],
+
         cwd=ROOT,
+
         env=environment,
+
         check=True
     )
 
@@ -47,13 +86,30 @@ def run_stage(title, arguments):
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Trustworthy AI Decision Support System"
+
+        description=(
+            "Trustworthy AI Decision Support System"
+        )
     )
 
     parser.add_argument(
+
+        "--version",
+
+        choices=["3", "4"],
+
+        default="4",
+
+        help="Select experimental pipeline version"
+    )
+
+    parser.add_argument(
+
         "--quick",
+
         action="store_true",
-        help="Skip full stress testing"
+
+        help="Skip extended robustness experiments"
     )
 
     args = parser.parse_args()
@@ -62,62 +118,66 @@ def main():
 
     print("=" * 65)
     print("TRUSTWORTHY AI DECISION SUPPORT SYSTEM")
-    print("VERSION 3.0")
+    print(f"EXPERIMENTAL PIPELINE V{args.version}.0")
     print("=" * 65, flush=True)
 
+    # Run all automated software tests
     stages = [
+
         (
-            "STAGE 1: AUTOMATED TESTING",
-            ["-m", "unittest", "discover", "-s", "tests", "-v"]
-        ),
-        (
-            "STAGE 2: DATA GENERATION",
-            ["-m", "src.data_generator"]
-        ),
-        (
-            "STAGE 3: DATABASE INTEGRATION",
-            ["-m", "src.database"]
-        ),
-        (
-            "STAGE 4: DATA CORRUPTION",
-            ["-m", "src.corruption"]
-        ),
-        (
-            "STAGE 5: DATA VALIDATION",
-            ["-m", "src.validation"]
-        ),
-        (
-            "STAGE 6: MACHINE LEARNING",
-            ["-m", "src.imputation"]
-        ),
-        (
-            "STAGE 7: DECISION RANKING",
-            ["-m", "src.ranking"]
-        ),
-        (
-            "STAGE 8: DECISION EVALUATION",
-            ["-m", "src.evaluation"]
-        ),
-        (
-            "STAGE 9: HUMAN REVIEW",
-            ["-m", "src.review"]
+            "Automated Testing",
+
+            [
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "tests",
+                "-v"
+            ]
         )
     ]
 
-    if not args.quick:
+    # Select experimental pipeline
+    if args.version == "3":
+
+        selected_stages = V3_STAGES.copy()
+
+        if not args.quick:
+
+            selected_stages.append(
+                ("Stress Testing", "src.experiments")
+            )
+
+    else:
+
+        selected_stages = V4_STAGES.copy()
+
+        if not args.quick:
+
+            selected_stages.append(
+                ("Advanced Robustness Testing", "src.robustness")
+            )
+
+    for title, module in selected_stages:
 
         stages.append(
-            (
-                "STAGE 10: STRESS TESTING",
-                ["-m", "src.experiments"]
-            )
+            (title, ["-m", module])
         )
 
+    # Execute selected stages
     try:
 
-        for title, arguments in stages:
+        for index, (title, arguments) in enumerate(
+            stages, start=1
+        ):
 
-            run_stage(title, arguments)
+            run_stage(
+
+                f"Stage {index}/{len(stages)}: {title}",
+
+                arguments
+            )
 
     except subprocess.CalledProcessError as error:
 
@@ -134,9 +194,18 @@ def main():
     print("PIPELINE COMPLETED SUCCESSFULLY")
     print("=" * 65)
 
+    print(f"Version: {args.version}.0")
+
     print(f"Completed stages: {len(stages)}")
-    print(f"Total execution time: {elapsed:.2f} seconds")
-    print(f"Results directory: {ROOT / 'results' / 'v3'}")
+
+    print(
+        f"Total execution time: {elapsed:.2f} seconds"
+    )
+
+    print(
+        f"Results directory: "
+        f"{ROOT / 'results' / ('v' + args.version)}"
+    )
 
     return 0
 
