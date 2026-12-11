@@ -1,7 +1,7 @@
 
 # Trustworthy AI Decision Support under Imperfect Data
 
-**Version 4.0 | Data Engineering, Machine Learning and Responsible AI**
+**Version 5.0 | Data Engineering, Machine Learning and Responsible AI***
 
 An experimental decision-support system investigating how incomplete,
 duplicate and inconsistent data affect the reliability of AI-assisted
@@ -210,6 +210,83 @@ Subsequent work will explore intelligent verification
 under limited human review resources.
 
 
+## Version 5: Uncertainty Quantification
+
+### New Capabilities
+
+- Split conformal prediction intervals.
+- Monte Carlo simulation.
+- Selection probability estimation.
+- Decision entropy and reversal probability.
+- Probability calibration assessment.
+- Budget-constrained human review.
+- Robustness testing across multiple populations.
+- 36 automated software tests.
+
+### Experimental Results
+
+| Metric | Result |
+|---|---:|
+| Training households | 5,000 |
+| Calibration households | 10,000 |
+| Test households | 85,000 |
+| Monte Carlo simulations per experiment | 500 |
+| Point-estimate recovery | 92.4941% |
+| Probability-based recovery | 92.5059% |
+| Brier score | 0.0110 |
+| Uncertain decisions | 3,424 |
+| Highly uncertain decisions | 499 |
+
+### Human Review Performance
+
+Results with a budget of 500 household reviews:
+
+| Method | Errors Detected | Precision |
+|---|---:|---:|
+| Random (expected) | 7.51 | 1.50% |
+| Threshold Distance | 237 | 47.40% |
+| Entropy | 239 | 47.80% |
+| Reversal Probability | 240 | 48.00% |
+
+![Review Budget Comparison](results/v5/review_budget_comparison.png)
+
+### Uncertainty Calibration
+
+![Calibration Diagram](results/v5/calibration_diagram.png)
+
+![Coverage Robustness](results/v5/coverage_robustness.png)
+
+### Robustness Testing
+
+| Scenario | Entropy | Threshold | Reversal |
+|---|---:|---:|---:|
+| Baseline | 225.67 | 220.33 | 225.00 |
+| Moderate | 232.00 | 231.33 | 234.33 |
+| Severe | 246.00 | 251.00 | 257.33 |
+
+![Review Robustness](results/v5/review_robustness.png)
+
+### Key Research Findings
+
+- Stable decisions are not necessarily reliable decisions.
+- Uncertainty-based review substantially outperformed random review.
+- Reversal probability outperformed threshold distance in seven of nine experimental runs.
+- Prediction interval coverage remained close to the 90% target in the reported moderate and severe scenarios.
+- Mean errors within stable cases increased from 197.67 to 415.33 under severe corruption.
+
+### Limitations
+
+- All datasets and reference decisions are synthetic.
+- Statistical superiority has not been established.
+- Simulation probabilities depend on modelling assumptions.
+- Calibration is repeated for each scenario.
+- Review prioritisation detects potential errors but does not correct them.
+
+### Future Research
+
+V6 will investigate impact-aware intelligent verification
+under data uncertainty and limited human review resources.
+
 ## Technology Stack
 
 - Python
@@ -273,37 +350,35 @@ environment's package versions.
 
 ## Running the System
 
-Quick execution:
+## Running the System
+
+### Version 5
 
 ```bash
 python main.py --quick
-```
-
-Full execution, including stress testing:
-
-```bash
 python main.py
 ```
 
-Run automated tests:
+### Version 4
+
+```bash
+python main.py --version 4 --quick
+python main.py --version 4
+```
+
+### Version 3
+
+```bash
+python main.py --version 3 --quick
+python main.py --version 3
+```
+
+### Automated Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### Running Previous Version (V3)
-
-Quick execution:
-
-```bash
-python main.py --version 3 --quick
-```
-
-Full execution:
-
-```bash
-python main.py --version 3
-```
 
 ## Development Roadmap
 
@@ -311,7 +386,7 @@ python main.py --version 3
 - [x] V2 - Machine learning and experimental evaluation
 - [x] V3 - Modular architecture and automated testing
 - [x] V4 - Advanced data corruption and provenance
-- [ ] V5 - Uncertainty quantification
+- [x] V5 - Uncertainty quantification
 - [ ] V6 - Intelligent verification under limited resources
 - [ ] V7 - Explainable AI
 - [ ] V8 - Interactive dashboard
