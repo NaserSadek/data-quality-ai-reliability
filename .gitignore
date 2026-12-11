@@ -8,3 +8,5 @@ results/v3/review_queue.csv
 
 results/v4/field_conflicts.csv
 results/v4/household_conflicts.csv
+
+results/v5/selection_probabilities.csv

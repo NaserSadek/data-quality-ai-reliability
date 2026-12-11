@@ -1,0 +1,2 @@
+test_households,simulations,capacity,point_recovery_pct,probability_recovery_pct,brier_score,stable_selection,stable_exclusion,uncertain_decisions,high_uncertainty
+85000,500,8500,92.49411764705883,92.50588235294117,0.011049816752941177,6815,74761,3424,499
