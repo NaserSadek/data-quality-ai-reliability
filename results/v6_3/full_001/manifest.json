@@ -1,0 +1,95 @@
+{
+  "profile": {
+    "population": 100000,
+    "simulations": 500,
+    "random_repeats": 20
+  },
+  "scenario": {
+    "drift_strength": 0.4,
+    "shared_error_rate": 0.1,
+    "mnar_rate": 0.25
+  },
+  "budgets": [
+    0,
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "seeds": [
+    {
+      "population_seed": 42,
+      "split_seed": 2072,
+      "corruption_seed": 2070,
+      "source_seed": 2069,
+      "simulation_seed": 2073,
+      "random_seed": 6142
+    },
+    {
+      "population_seed": 101,
+      "split_seed": 2131,
+      "corruption_seed": 2129,
+      "source_seed": 2128,
+      "simulation_seed": 2132,
+      "random_seed": 6201
+    },
+    {
+      "population_seed": 202,
+      "split_seed": 2232,
+      "corruption_seed": 2230,
+      "source_seed": 2229,
+      "simulation_seed": 2233,
+      "random_seed": 6302
+    }
+  ],
+  "baseline_sha256": "33b4a9aa47b38492a1b99231e93682586aea7d284a236969c58d568888d746ff",
+  "python": "3.14.7",
+  "commit": "04482a7a30f5e6af75fdb440857175e17d87a9a4",
+  "status": "?? research/V6_3_PROTOCOL.md\n?? research/run_v6_3_gain.py\n?? results/v6_3/\n?? src/expected_gain.py\n?? tests/test_expected_gain.py",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  },
+  "sources": {
+    "src\\advanced_corruption.py": "3929f3c21b6f7585be18470124bb6976455872a0339f783c75a452a1e82670f7",
+    "src\\conflicts.py": "7ca9d3d9fba95b09d594482216a1223d15e6dccb771c8b767aa150b3fd1051be",
+    "src\\corruption.py": "bd4187fa0ec94952ef945b36095e9847b7e5e446f425e64f04a8416877dc5a55",
+    "src\\database.py": "260b2e34b6c7a52c6b8ff90b0b48071b467285cf1353bacc6cf3ed2af423825a",
+    "src\\data_generator.py": "22388ad4ea2dd89c8e6e30f12fdc23b4918f623b0e47a50caa74f55787ae945c",
+    "src\\decision_impact.py": "ef88b7c33b13d4a7a588befa8372d9b53d5d396d7bab2cdd541f134b9aa98a4b",
+    "src\\decision_risk.py": "39c20ca9ecdbed8a3fe705dba22162b7e1a28c98768057a4db8f47571dc4ee94",
+    "src\\evaluation.py": "0a72a9a156ebb77243258bd4938e1a74063b869ab6178e036b511e151258558a",
+    "src\\expected_gain.py": "56561b22f4245bde9fde090ba4bf13c808b0e98676ea9de5d4272c302d5d798d",
+    "src\\experiments.py": "3c141fba32cf72be6a1f0421f0e8be95c6232c51dba4d270a6fa2a69712b382c",
+    "src\\imputation.py": "66b3199c6b46a91930553ad71c4fdc9d1d2364c4634f7a00bd79f25b582c5682",
+    "src\\monte_carlo.py": "4dfa6220c1e6cd21d5a5793dc802ec3e1dbd588630fe5e58f6f092371dbefce3",
+    "src\\provenance.py": "30c75153414126aa92bff78e1aa82046064bf2fa752e675af56f0d07ac730fce",
+    "src\\ranking.py": "cdb336755e867197b9294cca6a16b64b76cfcad5faf48f75462b60ea434dde54",
+    "src\\reliability.py": "d505c4eec2c77c39af11d277a81e2c41f3d1af5ead356af2d91480247518afc4",
+    "src\\resolution.py": "4bc211bf5a4578645d039e2c24063ecdfdf9e39f9891d010deac7652dc1677b4",
+    "src\\review.py": "22c996f20084e2783064fa058cf02329b794d5580b7ad18f6a048c7879aca533",
+    "src\\robustness.py": "403e270135dc7283e3cfaec20a5e0d2453fda1fa1cb73f3f5e82cab51cc91e40",
+    "src\\uncertainty.py": "bd58d46a0d0cae01c18c63c03572f237b06d3b3631be576d952bbc40b44b379e",
+    "src\\uncertainty_robustness.py": "4f03294159d8c4fe4adfe8c07be0d75c54f875ef835b3b8aeefa630d5a9159ec",
+    "src\\validation.py": "99e46763698c1a8817b73e0bf22cf5560bb9fcc6c3ba52b2ce81f59e2dcee869",
+    "src\\verification.py": "458fbead616181851218c8d7723ee0997f238bd346607b0e8e5d1306edb5f04e",
+    "src\\verification_baselines.py": "bcf3ad1f31653a5958bd3d016efada68fe4f55740467eb03eda6424c9bc813bb",
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research\\run_v6_1_checks.py": "23f1caf25ca4cdf0d3eda946308d4f8796dc5922ec01d768da01ff80d0470ef9",
+    "research\\run_v6_2_baselines.py": "e666bbd77631596a0abf301deffcb5477ffaaeedbe8b1124fbaf0426fd3a09af",
+    "research\\run_v6_3_gain.py": "a80e141966bf24b9162374b76d41d7c395b27334e0bf977fa3e7d54f1ec539e8",
+    "research\\V6_3_PROTOCOL.md": "ec70093c9598e28f93cf4572f26736a1cde41823e12a4c79a1cbb769e1a8ecd8",
+    "tests\\test_expected_gain.py": "27e44b8935b11f845a9a2762718813e2fff63814f60de75b275fd55d81e54254"
+  },
+  "outputs": {
+    "gain_runs.csv": "84be580a886c049a6e85419c48fbbec93ca353376de8f1590231d3afa2c85e17",
+    "paired.csv": "2c9f0b3d80eb3bdaab8c6498f1da86e92ef94cdac9bd138524dedfdada38ec66",
+    "summary.csv": "ad66406e087ffed34094f06f374ce528e27120dc95441e6cf56da24b7d3ed4c8",
+    "V6_F04_paired.pdf": "fad5314672b6c18d40a72315739259dff83e69976be1eb23f7d5497eeefa52df",
+    "V6_F04_paired.png": "80e10ae813ffa5da0f2563eb09d81015ac94cc0c4b009a41086da4a38b3e694c",
+    "V6_F04_paired.svg": "cbb1cc3b0ce1c2e4a8a7f5db930bb43eedbc643541a6fae9f8d4a885ffde17e5"
+  }
+}
