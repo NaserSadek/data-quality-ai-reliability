@@ -1,0 +1,45 @@
+# V6.0 — Research foundation and mathematical design
+
+Date: 2026-12-11. Status: design proposal, exploratory; not a preregistration or a novelty claim.
+
+## 1. Literature-informed positioning
+The core problem belongs to budgeted uncertain-data cleaning and active information acquisition. Mo et al. (ICDE 2013) already optimise expected query-quality improvement under cost and failed cleaning; their greedy heuristic uses improvement per cost. Cheng et al. (PVLDB 2008) precede this. Expected information value is also well established (Frazier et al., 2008). Henderson and Newton (2016) study ranking by expected overlap. Source dependence is established in truth discovery (Dong et al., 2009). Query-guided resolution (Drien et al., 2023) and CleanEr (Schreiber and Amsterdamer, 2024) further narrow any putative gap. See V6_LITERATURE_SCREEN.md for sources and screening limits.
+
+Candidate question, not a claim of absence: Can a provenance-conditioned, empirically estimated joint score-error model support cost-constrained acquisition that improves fixed-size reference-set recovery beyond strong boundary, uncertainty and comparable published methods, particularly under hidden common errors and distribution shift? The combination must earn its value empirically. The household case study is illustrative, not a validated eligibility policy. A fixed rule rather than a learned eligibility model produces decisions.
+
+## 2. Formal problem
+For n records, let D be the observed fields and metadata, x* the latent reference values, s_i(x*) the declared priority score and T* = TopK(s(x*)), breaking ties by ascending household ID. All returned sets A have cardinality k. An action i queries income and housing for household i at positive cost c_i. Initially the simulated oracle reveals exactly those two reference fields and no reference rank, label or other household. Later add partial/noisy verification. The history H contains only paid observations. An adaptive policy selects actions without full test truth, within budget B.
+
+R(A,T*) = |A ∩ T*|/k; L(A,T*) = |A △ T*|/(2k) = 1-R(A,T*).
+Objective: minimise expected L(A(D,H),T*) subject to total paid cost <= B. Offline actual recovery is computed separately, never passed to the policy. Scores, tie rules, oracle and budget are shared across policies.
+
+## 3. Two distinct terminal decision rules
+Rule P (primary initial pilot): replace only queried fields with oracle values, recompute the existing deterministic scores and select exactly k. This isolates acquisition from ranking changes and matches V5.
+Rule M (secondary, model-based): given information H, let p_j(H) = Pr(j belongs to T* | D,H). Under the assumed joint model, E[R(A,T*) | D,H] = sum_{j in A} p_j(H)/k, by linearity of expectation. Thus choosing k largest p_j is optimal for this specific loss under that model (no independence assumption required for this algebra). This is not a novelty claim and is not a guarantee under misspecification. V5 frequencies are estimates, not automatically calibrated posteriors.
+Compare P with P for primary acquisition comparisons; if M is introduced, compare policies within M too and report separate zero-budget baselines. Do not attribute terminal-rule gains to acquisition.
+
+## 4. Acquisition objective and candidate algorithms
+For a fixed terminal rule P, define the model-based one-step value for querying i:
+  G_P(i|H) = E_model[R(A_P(H,Y_i),T*) - R(A_P(H),T*) | D,H].
+Here both the simulated reference set and oracle response Y_i come from the SAME simulated world. A policy never sees actual unqueried truth. The candidate score is G_P(i|H)/c_i. With deterministic plug-in ranking, G_P can be negative and actual recovery need not increase after a correct field repair. In the initial exact-oracle pilot, each single action changes only one score; at most one selected/unselected pair swaps. Use the (k+1)-th or k-th boundary record with deterministic tie handling; compute worldwise change from both members' simulated reference membership. This is an efficient candidate approximation/implementation of the one-step gain, not a claim of global optimality. Recompute after batches; evaluate interactions and shortlist bias. Compare against exhaustive worldwise reranking for small populations.
+
+For model-optimal Rule M, define V(H)=sum of the k largest p_j(H)/k. The one-step EVSI is E_model[V(H,Y_i)|D,H] - V(H). With coherent exact inference and the option to retain the old decision, this is nonnegative in expectation, not necessarily for realised outcomes. This result follows from max of conditional expected utilities. Naive Monte Carlo reuse for maximisation and evaluation can introduce optimism; use independent inner evaluation or cross-fitting, and small exact enumerations to validate. Rule M is a later experimental variant, not part of the first verification simulator.
+
+### Worked counterexample (illustrative, not empirical)
+k=1. Estimated scores A=10, B=9; reference scores A=8, B=7. Initial selected A is correct. Verifying A reveals 8, so unchanged B=9 is selected; recovery falls from 1 to 0 despite accurate correction. Verifying B afterwards returns recovery to 1. Hence do not equate field correction or error detection with decision improvement; do not enforce monotonic recovery in tests. Review cost and cumulative realised gain are distinct.
+
+## 5. Model development (candidate, not implemented)
+- M0: V5 paired residuals grouped by counts of valid sources, household-independent draws.
+- M1: fit residual conditional distributions using observable source identity/count, disagreement, age, missingness, estimated magnitude, and available non-target covariates. Validate held-out residual prediction; use regularisation and sparse-group fallback. Keep residual vectors paired. Do not use generator's hidden corruption flags or true income/housing at acquisition time.
+- M2: sensitivity to shared error / shift. Estimate cross-record dependence only where supported by observable group structure and calibration data. In V4/V5 shared corruption is within household-field across sources; it does not establish correlated errors across households. Introduce cross-household group shocks as a separate declared scenario if studied. A perfectly shared bias may be unidentifiable from agreement alone. Compare risk-based targeting with a small audit/exploration allocation; no guarantee that hidden errors are individually detectable.
+- Distinguish score distribution quality, membership calibration, decision loss, and uncertainty width. Report stable wrong decisions only with a clear rule (point mismatch in a stable-probability group versus confident prediction on the wrong side); separate these two counts.
+
+## 6. Comparator and experiment ladder
+V6.1: oracle/simulator correctness, zero budget, full verification, ties, input immutability, no access to unqueried truth, harmful partial repair fixture, two-field correction, positive costs and no duplicate charges. Full verification achieves R=1 only when every other scoring input matches reference.
+V6.2: zero verification, repeated random, threshold distance, entropy, reversal; actual reranking at budgets 0/100/250/500/1000/2000. Use identical populations and oracle; no random-expectation shortcut for nonlinear realised recovery. Random draws repeated and averaged within population.
+V6.3: one-step expected gain (P), full small-world implementation vs boundary shortcut; cost and adaptive variants; report negative gains. Use independent simulations to check acquisition-score optimism and sensitivity.
+V6.4+: M1 vs M0 vs M2, cost heterogeneity, partial/noisy oracle, capacity sensitivity, distribution shift, audit/exploration. Compare comparable published methods after reading their assumptions; adapt and label when direct reproduction is impossible. Separate ranking-rule and acquisition effects. Include a simple expected-score-change / boundary baseline if informative; not necessarily equivalent to expected decision gain.
+V7+: ablation, subgroup and failure analysis, public permitted survey covariates, confirmatory evaluation on fresh independent seeds. Primary proposed outcome: absolute percentage-point post-verification recovery gain at 500 reviews relative to a prespecified strong comparator, with paired population-level uncertainty. Practical effect threshold, independent seed count and multiplicity plan must be locked after pilot and before new tests. No guaranteed improvement or significance. Report all outcomes including null/harm.
+
+## 7. Reproducibility gates
+Before programming, archive V5 exact tag/commit and hashes of CSVs; do not invent commit IDs. Store experimental configs, command, environment, code SHA and per-run data; no private household records. Freeze test populations/configuration before final runs. Test truth is only in simulator and evaluator. Figures generated from CSV, not screenshots. Record AI contributions and author verification. The 2026-12-11 screening is targeted, not systematic; full-paper reading and independent novelty review are outstanding.
