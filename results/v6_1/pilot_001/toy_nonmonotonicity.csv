@@ -1,0 +1,4 @@
+step,spent,selected,reference_recovery_pct
+No verification,0,A,100.0
+Verify A,1,B,0.0
+Verify B,2,A,100.0
